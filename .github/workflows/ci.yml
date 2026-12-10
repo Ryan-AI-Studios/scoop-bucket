@@ -179,3 +179,18 @@ jobs:
           if ($readme -notmatch 'Root path is intentional') {
             throw 'ERROR: README must document intentional root ledgerful.json layout'
           }
+
+  consumer-smoke:
+    name: Public Scoop consumer install
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout workflow and smoke script
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Install from public bucket with Scoop
+        shell: pwsh
+        run: ./scripts/scoop-consumer-smoke.ps1
