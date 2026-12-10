@@ -111,8 +111,10 @@ Assert-Commit $bucket $mainBefore
 if ((Assert-PublicMain) -cne $mainBefore) { throw 'Public bucket main moved during smoke; retry against one revision.' }
 
 $installed = Join-Path $env:SCOOP 'apps/ledgerful/current'
-$installedManifest = Get-Content -LiteralPath (Join-Path $installed 'manifest.json') -Raw | ConvertFrom-Json
-$installInfo = Get-Content -LiteralPath (Join-Path $installed 'install.json') -Raw | ConvertFrom-Json
+# Scoop v0.6.0 writes these names through the current junction; the legacy
+# manifest.json/install.json names are read-only fallbacks for older installs.
+$installedManifest = Get-Content -LiteralPath (Join-Path $installed 'scoop-manifest.json') -Raw | ConvertFrom-Json
+$installInfo = Get-Content -LiteralPath (Join-Path $installed 'scoop-install.json') -Raw | ConvertFrom-Json
 if ([string]$installedManifest.version -cne $version -or
     [string]$installedManifest.architecture.'64bit'.url -cne [string]$manifest.architecture.'64bit'.url -or
     [string]$installedManifest.architecture.'64bit'.hash -cne [string]$manifest.architecture.'64bit'.hash -or
